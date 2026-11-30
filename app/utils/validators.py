@@ -65,3 +65,11 @@ def validate_required_text(value: str, field_name: str) -> str:
     if not value:
         raise ValueError(f"{field_name} é obrigatório.")
     return value
+
+
+def validate_description(value: str) -> str:
+    """Valida a descrição da movimentação, limitada a 80 caracteres."""
+    description = validate_required_text(value, "Descrição")
+    if len(description) > 80:
+        raise ValueError("A descrição deve ter no máximo 80 caracteres.")
+    return description
