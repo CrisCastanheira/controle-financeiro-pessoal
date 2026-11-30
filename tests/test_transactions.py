@@ -87,3 +87,26 @@ def test_filter_by_type_and_category(service):
 
     assert len(result) == 2
     assert all(item.type == "DESPESA" for item in result)
+
+def test_description_with_80_characters_is_accepted(service):
+    description = "x" * 80
+
+    transaction_id = service.add_transaction(
+        description, "10,00", "DESPESA", "Teste", "19/08/2026"
+    )
+
+    transactions = service.list_transactions()
+    assert transaction_id == 1
+    assert transactions[0].description == description
+    assert len(transactions[0].description) == 80
+
+
+def test_description_with_81_characters_is_rejected_without_persisting(service):
+    description = "x" * 81
+
+    with pytest.raises(ValueError, match="no máximo 80 caracteres"):
+        service.add_transaction(
+            description, "10,00", "DESPESA", "Teste", "19/08/2026"
+        )
+
+    assert service.list_transactions() == []

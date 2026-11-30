@@ -7,6 +7,7 @@ from app.models.transaction import Transaction
 from app.utils.validators import (
     validate_amount,
     validate_date,
+    validate_description,
     validate_required_text,
     validate_transaction_type,
 )
@@ -23,7 +24,7 @@ class TransactionService:
         category: str,
         date: str,
     ) -> int:
-        description = validate_required_text(description, "Descrição")
+        description = validate_description(description)
         category = validate_required_text(category, "Categoria")
         transaction_type = validate_transaction_type(transaction_type)
 
